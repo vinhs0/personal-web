@@ -1,0 +1,20 @@
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  web:
+    build:
+      target: dev
+    image: fs-web:dev
+    command: ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true" # reliable file watching on Windows/macOS bind mounts
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    healthcheck:
+      start_period: 60s
+
+volumes:
+  node_modules:
+  next_cache:
