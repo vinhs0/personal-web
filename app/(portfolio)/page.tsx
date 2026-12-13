@@ -5,7 +5,6 @@ import {
   sectionClass,
 } from "@/app/_components/portfolio-ui";
 import { ShowcaseCarousel } from "@/app/_components/showcase-carousel";
-import { TiltCard } from "@/app/_components/tilt-card";
 import { homeShowcase, homeStats, owner, projects } from "@/app/_lib/portfolio-content";
 
 export default function HomePage() {
@@ -86,30 +85,6 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className={sectionClass}>
-        <TiltCard max={4} className="gem-ring rounded-[2rem]">
-          <div className="preserve-3d relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,var(--glow-1),var(--panel)_45%,var(--glow-3))] px-6 py-16 text-center sm:px-12 lg:py-20">
-            <span
-              aria-hidden="true"
-              className="sparkle twinkle pointer-events-none absolute -right-6 -top-6 text-[9rem] opacity-30"
-            />
-            <div className="lift relative mx-auto max-w-2xl">
-              <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl">
-                Have a project in mind?
-              </h2>
-              <p className="mt-5 text-base leading-8 text-muted">
-                I&apos;m happy to talk through ideas, timelines, and how I can help.
-              </p>
-              <div className="mt-8 flex justify-center">
-                <ButtonLink href="/contact">
-                  Get in touch <span aria-hidden="true">→</span>
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-        </TiltCard>
       </section>
     </>
   );
