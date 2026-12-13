@@ -125,6 +125,42 @@ export const projects: Project[] = [
   },
 ];
 
+// ---- Home showcase (the images under the navbar) ----
+
+export type ShowcaseSlide = {
+  key: string;
+  image: string;
+  imageAlt: string;
+  /** CSS object-position, to keep the subject in frame in a 4:5 crop */
+  focus?: string;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  cta: { label: string; href: string };
+};
+
+export const homeShowcase: ShowcaseSlide[] = [
+  {
+    key: "profile",
+    image: owner.portrait,
+    imageAlt: `Portrait of ${owner.name}`,
+    focus: "50% 20%",
+    eyebrow: "About me",
+    title: owner.name,
+    copy: `${owner.role} based in ${owner.location}.`,
+    cta: { label: "View profile", href: "/profile" },
+  },
+  {
+    key: "projects",
+    image: "/showcase/projects.webp",
+    imageAlt: "A collage of screens from my projects",
+    eyebrow: "My work",
+    title: "Projects",
+    copy: "Web apps, dashboards, APIs and design systems I've built and shipped.",
+    cta: { label: "View projects", href: "/projects" },
+  },
+];
+
 // ---- About Us ----
 
 export const aboutIntro = {

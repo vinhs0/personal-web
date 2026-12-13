@@ -6,7 +6,7 @@ import {
 } from "@/app/_components/portfolio-ui";
 import { ShowcaseCarousel } from "@/app/_components/showcase-carousel";
 import { TiltCard } from "@/app/_components/tilt-card";
-import { homeStats, owner, projects } from "@/app/_lib/portfolio-content";
+import { homeShowcase, homeStats, owner, projects } from "@/app/_lib/portfolio-content";
 
 export default function HomePage() {
   const featured = projects.filter((project) => project.featured);
@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <div className="rise pt-4 lg:pt-6">
-        <ShowcaseCarousel slides={projects} />
+        <ShowcaseCarousel slides={homeShowcase} />
       </div>
 
       <section
