@@ -76,7 +76,10 @@
   --color-accent: var(--accent);
   --color-hover: var(--hover);
   --color-fill: var(--fill);
-  --font-sans: var(--font-google-sans), "Segoe UI", system-ui, sans-serif;
+  /* Google Sans covers Latin, Vietnamese, Cyrillic and Arabic; Chinese falls
+     through to a system CJK face */
+  --font-sans: var(--font-google-sans), "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: var(--font-google-sans-code), "Consolas", monospace;
 }
 
@@ -161,6 +164,15 @@ body {
   background: linear-gradient(160deg, var(--card-from), var(--card-to));
   border: 1px solid var(--line);
   backdrop-filter: blur(14px);
+}
+
+/* Directional arrows (→ ↗ chevrons) point the other way in right-to-left text */
+.flip-rtl {
+  display: inline-block;
+}
+
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
 }
 
 /* Theme toggle shows the icon for the theme you would switch to */

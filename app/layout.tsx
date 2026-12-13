@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import { Google_Sans, Google_Sans_Code } from "next/font/google";
+
+import { localeTags } from "@/app/_lib/i18n/config";
+import { getContent } from "@/app/_lib/i18n/server";
 import "./globals.css";
 
 const googleSans = Google_Sans({
+  // Other scripts it covers (Cyrillic, Arabic, Greek…) are not preloaded but
+  // still load when a page uses them.
   subsets: ["latin", "vietnamese"],
   variable: "--font-google-sans",
-  // next/font has no metric overrides for Google Sans yet.
+  // next/font has no metric overrides for Google Sans yet. Fallbacks are
+  // listed in --font-sans (globals.css) so Chinese faces come before the
+  // generic family.
   adjustFontFallback: false,
-  fallback: ["Segoe UI", "system-ui", "sans-serif"],
+  fallback: [],
 });
 
 const googleSansCode = Google_Sans_Code({
@@ -17,26 +24,28 @@ const googleSansCode = Google_Sans_Code({
   fallback: ["Consolas", "monospace"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Vinh Tran — Full-stack Developer",
-    template: "%s | Vinh Tran",
-  },
-  description:
-    "Portfolio of Vinh Tran, a full-stack developer building fast, accessible web products.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t, owner } = await getContent();
+  return {
+    title: { default: t.meta.siteTitle, template: `%s | ${owner.name}` },
+    description: t.meta.siteDescription,
+  };
+}
 
 // Runs before first paint so the saved (or system) theme never flashes.
 const themeScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { locale, dir } = await getContent();
+
   return (
     <html
-      lang="en"
+      lang={localeTags[locale]}
+      dir={dir}
       className={`${googleSans.variable} ${googleSansCode.variable} h-full antialiased`}
       suppressHydrationWarning
     >

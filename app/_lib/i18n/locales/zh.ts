@@ -1,0 +1,213 @@
+import type { Dictionary } from "@/app/_lib/i18n/dictionary";
+
+export const zh: Dictionary = {
+  meta: {
+    siteTitle: "{name} — {role}",
+    siteDescription: "{name} 的作品集。{role}，专注打造快速、无障碍的 Web 产品。",
+    aboutDescription: "我们是谁、我们看重什么，以及我们如何工作。",
+    contactDescription: "联系 {name}。",
+    profileDescription: "{name} — {role}。技能、工作经历与教育背景。",
+    projectsDescription: "精选 Web 应用、网站与后端系统。",
+  },
+  nav: {
+    home: "首页",
+    about: "关于我们",
+    profile: "个人简介",
+    projects: "项目",
+    contact: "联系",
+    hireMe: "雇用我",
+    mainLabel: "主导航",
+    footerLabel: "页脚",
+    openMenu: "打开菜单",
+    closeMenu: "关闭菜单",
+    toggleTheme: "切换浅色和深色主题",
+    toggleThemeTitle: "切换主题",
+    language: "语言",
+  },
+  owner: {
+    role: "全栈开发者",
+    location: "越南胡志明市",
+    availability: "可承接自由职业项目，也欢迎全职机会",
+    tagline: "我设计并构建快速、无障碍的 Web 产品——从数据库到每一个像素。",
+  },
+  social: { email: "电子邮件" },
+  home: {
+    greeting: "你好，我是 {name}。",
+    headline: "我为 Web 而构建。",
+    seeWork: "查看我的作品",
+    viewProfile: "查看简介",
+    highlightsLabel: "亮点",
+    stats: ["年 Web 开发经验", "个项目已上线", "位长期合作的满意客户"],
+    featuredEyebrow: "精选作品",
+    featuredTitle: "几个让我引以为豪的项目。",
+    allProjects: "全部项目",
+  },
+  showcase: {
+    label: "认识我",
+    previous: "上一张",
+    next: "下一张",
+    chooseSlide: "选择幻灯片",
+    show: "显示{name}",
+    pause: "暂停自动轮播",
+    play: "开始自动轮播",
+    status: "正在显示第 {n} 张，共 {count} 张：{name}",
+    slideLabel: "第 {n} 张，共 {count} 张：{name}",
+    profile: {
+      eyebrow: "关于我",
+      copy: "常驻{location}的{role}。",
+      cta: "查看简介",
+      imageAlt: "{name} 的肖像",
+    },
+    projects: {
+      eyebrow: "我的作品",
+      title: "项目",
+      copy: "我构建并上线的 Web 应用、数据看板、API 和设计系统。",
+      cta: "查看项目",
+      imageAlt: "我的项目界面拼贴图",
+    },
+  },
+  projects: {
+    eyebrow: "项目",
+    title: "我设计、构建并上线的作品。",
+    copy: "涵盖客户项目、内部工具和开源项目——每一个都在为真实的人解决真实的问题。",
+    listLabel: "项目列表",
+    viewProject: "查看项目",
+    items: {
+      "learning-platform": {
+        title: "小组式在线学习平台",
+        category: "Web 应用",
+        summary:
+          "一个课程平台，提供实时小组课堂、学员看板和导师评审流程。从第一天起就注重速度与无障碍。",
+      },
+      "inventory-dashboard": {
+        title: "库存洞察看板",
+        category: "内部工具",
+        summary: "实时追踪四个仓库的库存，用一个可靠的统一视图取代杂乱的电子表格。",
+      },
+      "booking-app": {
+        title: "工作室预约应用",
+        category: "移动 Web",
+        summary:
+          "为连锁创意工作室打造的移动优先预约流程，通过提醒和便捷改约减少爽约。",
+      },
+      "api-gateway": {
+        title: "支付 API 网关",
+        category: "后端",
+        summary: "一个强类型 REST 网关，将三家支付服务商统一到同一接口之后，并提供完整的审计日志。",
+      },
+      "brand-site": {
+        title: "咖啡烘焙品牌网站",
+        category: "营销网站",
+        summary: "一个杂志风格的线上商店，配合无头 CMS，团队无需改代码即可发布新产区咖啡。",
+      },
+      "design-system": {
+        title: "组件设计系统",
+        category: "开源",
+        summary:
+          "一个可定制主题的 React 组件库，包含设计令牌、文档和视觉回归测试，已在五款产品中使用。",
+      },
+    },
+  },
+  about: {
+    eyebrow: "关于我们",
+    title: "一个注重细节的小型工作室。",
+    copy: "我们是一支精干的开发与设计团队，与创始人和成长型企业合作，把想法变成可靠的软件。没有甩手交接——与你沟通的人，就是动手构建的人。",
+    valuesEyebrow: "我们的理念",
+    valuesTitle: "我们喜欢的工作方式。",
+    flipHint: "点击卡片即可翻转。",
+    flip: "翻转",
+    values: [
+      {
+        title: "清晰第一",
+        description: "我们先把问题写清楚再写代码，让每个人对“完成”的定义达成一致。",
+      },
+      {
+        title: "小步快跑",
+        description: "每周演示和短反馈周期，让项目保持透明，把意外降到最低。",
+      },
+      {
+        title: "经久耐用",
+        description: "无障碍、有测试、有文档。我们交付的代码库总比接手时更好。",
+      },
+    ],
+    servicesEyebrow: "服务",
+    servicesTitle: "我们能帮你做什么。",
+    services: [
+      {
+        title: "Web 应用",
+        description: "架构清晰、界面流畅的数据看板、门户网站和 SaaS 产品。",
+      },
+      {
+        title: "营销网站",
+        description: "以内容为核心、秒开加载、团队可轻松更新的网站。",
+      },
+      {
+        title: "API 与后端",
+        description: "可靠的服务、集成和数据模型，随你的业务一同扩展。",
+      },
+      {
+        title: "产品咨询",
+        description: "技术审计、产品路线图，以及帮助停滞项目重回正轨的实战支持。",
+      },
+    ],
+    teamEyebrow: "团队",
+    teamTitle: "作品背后的人。",
+    teamRoles: ["创始人 · 全栈开发者", "产品设计师", "后端工程师"],
+    seeProjects: "查看我们的项目",
+    workWithUs: "与我们合作",
+  },
+  contact: {
+    eyebrow: "联系",
+    title: "一起打造点什么吧。",
+    copy: "跟我简单聊聊你的项目、时间安排和预算。我通常会在两个工作日内回复。",
+    availabilityNote: "{availability}。目前常驻{location}，乐于跨时区远程合作。",
+    elsewhere: "其他渠道",
+  },
+  profile: {
+    eyebrow: "个人简介",
+    bio: [
+      "我是一名全栈开发者，喜欢参与产品的完整旅程——勾勒数据模型、设计 API，并不断打磨界面，直到用起来毫不费力。",
+      "最近我专注于 React Server Components、类型安全的后端以及容器化部署，让发布上线变得平稳无波——这正是最好的状态。",
+    ],
+    locationLabel: "所在地",
+    emailLabel: "邮箱",
+    skillsEyebrow: "技能",
+    skillsTitle: "我常用的工具。",
+    skillGroups: ["前端", "后端", "工具链"],
+    skillTerms: { accessibility: "无障碍", testing: "测试" },
+    globeHint: "拖动地球 ↻",
+    experienceEyebrow: "工作经历",
+    experienceTitle: "我工作过的地方。",
+    experience: [
+      {
+        period: "2024 — 至今",
+        title: "创始人兼首席开发者",
+        place: "独立工作室",
+        description: "端到端负责客户 Web 应用的交付，从需求探索工作坊到生产环境部署。",
+      },
+      {
+        period: "2022 — 2024",
+        title: "全栈开发者",
+        place: "产品公司",
+        description: "开发面向客户的功能和内部工具；在各团队间推行统一的设计系统。",
+      },
+      {
+        period: "2020 — 2022",
+        title: "前端开发者",
+        place: "数字营销机构",
+        description: "为零售和酒店餐饮品牌交付营销网站与电商店铺。",
+      },
+    ],
+    educationEyebrow: "教育背景",
+    educationTitle: "我求学的地方。",
+    education: [
+      {
+        period: "2016 — 2020",
+        title: "计算机科学学士",
+        place: "大学",
+        description: "主修软件工程、数据库和人机交互。",
+      },
+    ],
+    cta: "一起合作吧",
+  },
+};

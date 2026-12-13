@@ -26,7 +26,7 @@ function applyTheme(theme: Theme) {
  * visitor picks a theme. The icon is chosen in CSS from `data-theme`, so
  * server and client render the same markup.
  */
-export function ThemeToggle() {
+export function ThemeToggle({ label, title }: { label: string; title: string }) {
   // React drops the attribute when it remounts <html> in development.
   useLayoutEffect(() => applyTheme(preferredTheme()), []);
 
@@ -56,8 +56,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Toggle light and dark theme"
-      title="Toggle theme"
+      aria-label={label}
+      title={title}
       className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-foreground transition hover:border-brand/50 hover:bg-hover"
     >
       <svg

@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TiltCard } from "@/app/_components/tilt-card";
+import { getContent } from "@/app/_lib/i18n/server";
 import type { Project } from "@/app/_lib/portfolio-content";
-import { navItems, owner, socialLinks } from "@/app/_lib/portfolio-content";
 
 export const sectionClass = "mx-auto max-w-7xl px-6 md:px-10 lg:px-12";
 
@@ -100,7 +100,7 @@ function ProjectImage({ project }: { project: Project }) {
   );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, viewLabel }: { project: Project; viewLabel: string }) {
   return (
     <TiltCard className="flex flex-col rounded-3xl border border-line bg-[linear-gradient(160deg,var(--card-from),var(--card-to))] p-5">
       <ProjectImage project={project} />
@@ -131,14 +131,16 @@ export function ProjectCard({ project }: { project: Project }) {
           rel="noreferrer"
           className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-strong hover:text-foreground"
         >
-          View project <span aria-hidden="true">↗</span>
+          {viewLabel} <span aria-hidden="true" className="flip-rtl">↗</span>
         </a>
       ) : null}
     </TiltCard>
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { t, owner, navItems, socialLinks } = await getContent();
+
   return (
     <footer className="mt-20 border-t border-line">
       <div
@@ -156,7 +158,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-12">
-          <nav aria-label="Footer">
+          <nav aria-label={t.nav.footerLabel}>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
               {navItems.map((item) => (
                 <li key={item.href}>

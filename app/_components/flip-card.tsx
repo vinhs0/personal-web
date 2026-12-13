@@ -21,7 +21,7 @@ export function FlipCard({
       type="button"
       aria-pressed={flipped}
       onClick={() => setFlipped((value) => !value)}
-      className="perspective group block h-full w-full cursor-pointer rounded-3xl text-left"
+      className="perspective group block h-full w-full cursor-pointer rounded-3xl text-start"
     >
       <span
         data-flipped={flipped}

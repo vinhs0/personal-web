@@ -8,24 +8,27 @@ import {
   sectionClass,
 } from "@/app/_components/portfolio-ui";
 import { TiltCard } from "@/app/_components/tilt-card";
-import { aboutIntro, services, team, values } from "@/app/_lib/portfolio-content";
+import { getContent } from "@/app/_lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: "Who we are, what we value, and how we work.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getContent();
+  return { title: t.nav.about, description: t.meta.aboutDescription };
+}
 
 const cardSurface =
   "rounded-3xl border border-line bg-[linear-gradient(160deg,var(--card-from),var(--card-to))]";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { t, team } = await getContent();
+  const { values, services } = t.about;
+
   return (
     <>
-      <PageHeader {...aboutIntro} />
+      <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} copy={t.about.copy} />
 
       <section aria-labelledby="values-heading" className={`${sectionClass} py-12 lg:py-16`}>
-        <SectionTitle id="values-heading" eyebrow="What we value" title="How we like to work." />
-        <p className="mt-4 font-mono text-xs text-muted">Tap a card to flip it.</p>
+        <SectionTitle id="values-heading" eyebrow={t.about.valuesEyebrow} title={t.about.valuesTitle} />
+        <p className="mt-4 text-xs text-muted">{t.about.flipHint}</p>
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {values.map((value, index) => (
             <li key={value.title}>
@@ -35,8 +38,8 @@ export default function AboutPage() {
                     <span className="font-mono text-sm text-brand-strong">0{index + 1}</span>
                     <span className="block">
                       <span className="block text-2xl font-semibold text-foreground">{value.title}</span>
-                      <span className="mt-3 flex items-center gap-2 font-mono text-xs text-muted">
-                        flip <span aria-hidden="true">↻</span>
+                      <span className="mt-3 flex items-center gap-2 text-xs text-muted">
+                        {t.about.flip} <span aria-hidden="true">↻</span>
                       </span>
                     </span>
                   </span>
@@ -56,7 +59,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="services-heading" className={`${sectionClass} py-12 lg:py-16`}>
-        <SectionTitle id="services-heading" eyebrow="Services" title="What we can help with." />
+        <SectionTitle id="services-heading" eyebrow={t.about.servicesEyebrow} title={t.about.servicesTitle} />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2">
           {services.map((service, index) => (
             <li key={service.title}>
@@ -75,7 +78,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="team-heading" className={`${sectionClass} py-12 lg:py-16`}>
-        <SectionTitle id="team-heading" eyebrow="The team" title="The people behind the work." />
+        <SectionTitle id="team-heading" eyebrow={t.about.teamEyebrow} title={t.about.teamTitle} />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member) => (
             <li key={member.name}>
@@ -93,10 +96,10 @@ export default function AboutPage() {
         </ul>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/projects">
-            See our projects <span aria-hidden="true">→</span>
+            {t.about.seeProjects} <span aria-hidden="true" className="flip-rtl">→</span>
           </ButtonLink>
           <ButtonLink href="/contact" variant="secondary">
-            Work with us
+            {t.about.workWithUs}
           </ButtonLink>
         </div>
       </section>

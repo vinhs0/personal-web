@@ -4,14 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { LanguageSwitcher } from "@/app/_components/language-switcher";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
-import { navItems, owner } from "@/app/_lib/portfolio-content";
+import type { Locale } from "@/app/_lib/i18n/config";
+import type { Dictionary } from "@/app/_lib/i18n/dictionary";
+import type { NavItem } from "@/app/_lib/portfolio-content";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export function SiteNav() {
+export function SiteNav({
+  locale,
+  navItems,
+  owner,
+  labels,
+}: {
+  locale: Locale;
+  navItems: NavItem[];
+  owner: { name: string; initials: string; role: string };
+  labels: Dictionary["nav"];
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -46,11 +59,12 @@ export function SiteNav() {
             <span className="text-base font-semibold leading-none text-foreground">
               {owner.name}
             </span>
-            <span className="mt-1 text-xs text-muted">{owner.role}</span>
+            <span className="mt-1 hidden whitespace-nowrap text-xs text-muted sm:block">{owner.role}</span>
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
+        {/* Translated labels are longer, so the full bar needs the lg width */}
+        <nav aria-label={labels.mainLabel} className="hidden lg:block">
           <ul className="glass flex items-center gap-1 rounded-full p-1">
             {navItems.map((item) => {
               const active = isActive(pathname, item.href);
@@ -59,7 +73,7 @@ export function SiteNav() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`block rounded-full px-4 py-2 text-sm transition duration-200 ${
+                    className={`block whitespace-nowrap rounded-full px-4 py-2 text-sm transition duration-200 ${
                       active
                         ? "gem-fill font-semibold shadow-[0_6px_20px_-6px_color-mix(in_srgb,var(--gem-2)_70%,transparent)]"
                         : "font-medium text-muted hover:bg-hover hover:text-foreground"
@@ -74,22 +88,23 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <LanguageSwitcher locale={locale} label={labels.language} />
+          <ThemeToggle label={labels.toggleTheme} title={labels.toggleThemeTitle} />
 
           <Link
             href="/contact"
-            className="gem-ring hidden min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-foreground transition hover:bg-hover lg:inline-flex"
+            className="gem-ring hidden min-h-11 items-center gap-2 rounded-full px-5 whitespace-nowrap text-sm font-semibold text-foreground transition hover:bg-hover xl:inline-flex"
           >
             <span aria-hidden="true" className="sparkle" />
-            Hire me
+            {labels.hireMe}
           </Link>
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-foreground md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-foreground lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? labels.closeMenu : labels.openMenu}
             onClick={() => setOpen((value) => !value)}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -104,7 +119,7 @@ export function SiteNav() {
       </div>
 
       {open ? (
-        <nav id="mobile-menu" aria-label="Main" className="px-6 pb-5 pt-1 md:hidden">
+        <nav id="mobile-menu" aria-label={labels.mainLabel} className="px-6 pb-5 pt-1 lg:hidden">
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => {
               const active = isActive(pathname, item.href);

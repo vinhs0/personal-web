@@ -2,21 +2,20 @@ import type { Metadata } from "next";
 
 import { PageHeader, sectionClass } from "@/app/_components/portfolio-ui";
 import { TiltCard } from "@/app/_components/tilt-card";
-import { owner, socialLinks } from "@/app/_lib/portfolio-content";
+import { fill } from "@/app/_lib/i18n/config";
+import { getContent } from "@/app/_lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Get in touch with ${owner.name}.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getContent();
+  return { title: t.nav.contact, description: t.meta.contactDescription };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { t, owner, socialLinks } = await getContent();
+
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title="Let's build something together."
-        copy="Tell me a little about your project, timeline, and budget. I usually reply within two working days."
-      />
+      <PageHeader eyebrow={t.contact.eyebrow} title={t.contact.title} copy={t.contact.copy} />
       <section className={`${sectionClass} grid gap-6 lg:grid-cols-[1.25fr_0.75fr]`}>
         <TiltCard
           max={5}
@@ -24,17 +23,22 @@ export default function ContactPage() {
         >
           <div className="lift">
             <p className="font-mono text-xs text-muted">
-              <span className="text-brand-strong">$</span> mail --to
+              <span dir="ltr" className="inline-block">
+                <span className="text-brand-strong">$</span> mail --to
+              </span>
             </p>
             <a
               href={`mailto:${owner.email}`}
-              className="text-gradient mt-4 block break-all text-3xl font-semibold leading-tight sm:text-4xl"
+              dir="ltr"
+              className="rtl:text-right text-gradient mt-4 block break-all text-3xl font-semibold leading-tight sm:text-4xl"
             >
               {owner.email}
             </a>
             <p className="mt-6 max-w-md text-sm leading-7 text-muted">
-              {owner.availability}. Based in {owner.location} and happy to work
-              remotely across time zones.
+              {fill(t.contact.availabilityNote, {
+                availability: owner.availability,
+                location: owner.location,
+              })}
             </p>
           </div>
         </TiltCard>
@@ -43,7 +47,7 @@ export default function ContactPage() {
           max={5}
           className="rounded-[2rem] border border-line bg-[linear-gradient(160deg,var(--card-from),var(--card-to))] p-8"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">Elsewhere</p>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">{t.contact.elsewhere}</p>
           <ul className="mt-4 divide-y divide-line">
             {socialLinks.map((link) => {
               const external = link.href.startsWith("http");
@@ -58,7 +62,7 @@ export default function ContactPage() {
                     {link.label}
                     <span
                       aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="flip-rtl transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
                     >
                       ↗
                     </span>
