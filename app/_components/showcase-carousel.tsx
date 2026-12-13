@@ -8,8 +8,11 @@ import type { ShowcaseSlide } from "@/app/_lib/portfolio-content";
 
 const AUTOPLAY_MS = 5000;
 const DRAG_THRESHOLD_PX = 6;
-/** Horizontal gap between slots, as a share of the card width */
-const SPREAD = 0.66;
+/** Slot geometry, as shares of the card width: sideways shift and depth */
+const SPREAD = 0.94;
+const DEPTH = 0.28;
+/** How far a side card turns away, in degrees */
+const TILT = 28;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function wrap(value: number, count: number) {
@@ -108,7 +111,7 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
     const state = drag.current;
     drag.current = null;
     if (!state?.moved) return;
-    if (commit && Math.abs(state.dx) > state.spread * 0.2) {
+    if (commit && Math.abs(state.dx) > Math.min(state.spread * 0.2, 80)) {
       const steps = Math.max(1, Math.round(Math.abs(state.dx) / state.spread));
       // Dragging left brings the next slide in from the right.
       goTo(active - Math.sign(state.dx) * Math.min(steps, count - 1));
@@ -221,7 +224,7 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
                 data-dragging={dragging}
                 className={`carousel-card absolute inset-0 ${isActive ? "" : "cursor-pointer"}`}
                 style={{
-                  transform: `translateX(calc(var(--card) * ${offset * SPREAD})) translateZ(calc(var(--card) * ${-distance * 0.6})) rotateY(${-side * 40}deg)`,
+                  transform: `translateX(calc(var(--card) * ${offset * SPREAD})) translateZ(calc(var(--card) * ${-distance * DEPTH})) rotateY(${-side * TILT}deg)`,
                   opacity: distance <= 1 ? 1 : Math.max(0, 2 - distance),
                   filter: `brightness(${1 - Math.min(distance, 1) * 0.45})`,
                   zIndex: 10 - Math.round(distance * 2),
@@ -244,28 +247,32 @@ export function ShowcaseCarousel({ slides }: { slides: ShowcaseSlide[] }) {
                     alt={slide.imageAlt}
                     fill
                     preload={i === 0}
-                    sizes="(max-width: 640px) 66vw, 380px"
+                    sizes="(max-width: 640px) 86vw, min(1240px, 88vw)"
                     draggable={false}
                     className="object-cover"
                     style={{ objectPosition: slide.focus ?? "50% 50%" }}
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/90 via-black/55 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent sm:bg-gradient-to-r sm:from-black/85 sm:via-black/45 sm:to-transparent" />
 
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
+                  <div
+                    className={`absolute inset-x-0 bottom-0 p-5 text-white transition-opacity duration-500 sm:max-w-lg sm:p-10 lg:p-14 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
                     <p className="inline-flex items-center gap-2 text-sm font-medium text-white/85">
                       <span aria-hidden="true" className="sparkle" />
                       {slide.eyebrow}
                     </p>
-                    <h2 className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">
+                    <h2 className="mt-1.5 text-2xl font-semibold tracking-tight sm:mt-3 sm:text-4xl lg:text-5xl">
                       {slide.title}
                     </h2>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/80">
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/80 sm:mt-4 sm:line-clamp-none sm:text-base sm:leading-7">
                       {slide.copy}
                     </p>
                     <Link
                       href={slide.cta.href}
                       draggable={false}
-                      className="gem-fill mt-4 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--gem-2)_70%,transparent)] transition hover:brightness-110"
+                      className="gem-fill mt-4 sm:mt-7 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--gem-2)_70%,transparent)] transition hover:brightness-110"
                     >
                       {slide.cta.label} <span aria-hidden="true">→</span>
                     </Link>

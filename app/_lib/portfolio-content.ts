@@ -144,7 +144,7 @@ export const homeShowcase: ShowcaseSlide[] = [
     key: "profile",
     image: owner.portrait,
     imageAlt: `Portrait of ${owner.name}`,
-    focus: "50% 20%",
+    focus: "50% 15%",
     eyebrow: "About me",
     title: owner.name,
     copy: `${owner.role} based in ${owner.location}.`,

@@ -244,22 +244,26 @@ body {
 }
 
 .showcase-stage {
-  --card: min(380px, max(260px, 30cqw));
-  height: calc(var(--card) * 1.25 + 110px);
-  perspective: 1600px;
+  /* Wide banner cards: nearly the full width, height capped to the viewport */
+  --card: min(1240px, 88cqw);
+  --card-h: clamp(360px, calc(var(--card) * 0.46), min(580px, 62svh));
+  height: calc(var(--card-h) + 110px);
+  perspective: 1800px;
 }
 
 @container (max-width: 639px) {
+  /* On phones a full-width landscape card would be a thin strip: go portrait */
   .showcase-stage {
-    --card: 66cqw;
+    --card: 86cqw;
+    --card-h: calc(var(--card) * 1.2);
   }
 }
 
 .showcase-deck {
   width: var(--card);
-  height: calc(var(--card) * 1.25);
+  height: var(--card-h);
   margin-left: calc(var(--card) / -2);
-  margin-top: calc(var(--card) * -0.625 - 14px);
+  margin-top: calc(var(--card-h) / -2 - 14px);
 }
 
 .carousel-card {
