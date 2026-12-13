@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { TiltCard } from "@/app/_components/tilt-card";
@@ -8,10 +9,8 @@ export const sectionClass = "mx-auto max-w-7xl px-6 md:px-10 lg:px-12";
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-brand-strong">
-      <span aria-hidden="true" className="text-muted">
-        {"// "}
-      </span>
+    <p className="inline-flex items-center gap-2 text-sm font-medium text-brand-strong">
+      <span aria-hidden="true" className="sparkle twinkle text-base" />
       {children}
     </p>
   );
@@ -74,7 +73,7 @@ export function ButtonLink({
 }) {
   const styles =
     variant === "primary"
-      ? "bg-brand text-on-brand shadow-[0_0_32px_rgba(34,197,94,0.35)] hover:bg-brand-strong hover:shadow-[0_0_44px_rgba(34,197,94,0.5)]"
+      ? "gem-fill shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--gem-2)_60%,transparent)] hover:brightness-110 hover:shadow-[0_14px_40px_-8px_color-mix(in_srgb,var(--gem-2)_75%,transparent)]"
       : "border border-line bg-surface text-foreground hover:border-brand/50 hover:bg-hover";
 
   return (
@@ -87,34 +86,15 @@ export function ButtonLink({
   );
 }
 
-/** A tiny browser-window mock-up in the project's accent colour. */
-function ProjectPreview({ accent }: { accent: string }) {
+function ProjectImage({ project }: { project: Project }) {
   return (
-    <div
-      aria-hidden="true"
-      className="lift relative overflow-hidden rounded-2xl border border-line bg-background/80 p-3 shadow-[0_20px_40px_var(--shadow)]"
-    >
-      <div className="flex gap-1.5">
-        <span className="h-2 w-2 rounded-full bg-fill" />
-        <span className="h-2 w-2 rounded-full bg-fill" />
-        <span className="h-2 w-2 rounded-full bg-fill" />
-      </div>
-      <div className="mt-3 grid grid-cols-[1fr_2fr] gap-2">
-        <div className="space-y-1.5">
-          <div className="h-2 rounded-full bg-fill" />
-          <div className="h-2 w-3/4 rounded-full bg-fill" />
-          <div className="h-2 w-1/2 rounded-full bg-fill" />
-        </div>
-        <div
-          className="h-14 rounded-lg"
-          style={{
-            background: `linear-gradient(135deg, ${accent}, ${accent}22)`,
-          }}
-        />
-      </div>
-      <div
-        className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl"
-        style={{ background: `${accent}55` }}
+    <div className="lift relative aspect-[5/4] overflow-hidden rounded-2xl border border-line bg-raised shadow-[0_20px_40px_var(--shadow)]">
+      <Image
+        src={project.image}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw"
+        className="object-cover"
       />
     </div>
   );
@@ -123,9 +103,9 @@ function ProjectPreview({ accent }: { accent: string }) {
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <TiltCard className="flex flex-col rounded-3xl border border-line bg-[linear-gradient(160deg,var(--card-from),var(--card-to))] p-5">
-      <ProjectPreview accent={project.accent} />
+      <ProjectImage project={project} />
 
-      <div className="mt-6 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em]">
+      <div className="mt-6 flex items-center justify-between gap-4 text-sm font-medium">
         <span style={{ color: `color-mix(in srgb, ${project.accent} var(--accent-text-mix), var(--foreground))` }}>{project.category}</span>
         <span className="text-muted">{project.year}</span>
       </div>
@@ -137,7 +117,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.stack.map((tech) => (
           <li
             key={tech}
-            className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-foreground/85"
+            className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-foreground/85"
           >
             {tech}
           </li>
@@ -165,9 +145,12 @@ export function SiteFooter() {
         className={`${sectionClass} flex flex-col gap-8 py-10 lg:flex-row lg:items-end lg:justify-between`}
       >
         <div className="space-y-3">
-          <p className="text-lg font-semibold text-foreground">{owner.name}</p>
+          <p className="inline-flex items-center gap-2 text-lg font-semibold text-foreground">
+            <span aria-hidden="true" className="sparkle" />
+            {owner.name}
+          </p>
           <p className="max-w-md text-sm leading-7 text-muted">{owner.tagline}</p>
-          <p className="font-mono text-xs text-muted">
+          <p className="text-xs text-muted">
             © {new Date().getFullYear()} {owner.name}
           </p>
         </div>

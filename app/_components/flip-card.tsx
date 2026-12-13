@@ -30,7 +30,7 @@ export function FlipCard({
         <span className="backface-hidden rounded-3xl border border-line bg-raised p-6 transition-colors [grid-area:1/1] group-hover:border-brand/40">
           {front}
         </span>
-        <span className="flip-back backface-hidden rounded-3xl border border-brand/40 bg-[linear-gradient(160deg,rgba(34,197,94,0.16),rgba(56,189,248,0.08))] p-6 [grid-area:1/1]">
+        <span className="flip-back backface-hidden rounded-3xl border border-brand/40 bg-[linear-gradient(160deg,var(--glow-1),var(--glow-2))] p-6 [grid-area:1/1]">
           {back}
         </span>
       </span>

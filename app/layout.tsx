@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { Google_Sans, Google_Sans_Code } from "next/font/google";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex",
+const googleSans = Google_Sans({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-google-sans",
+  // next/font has no metric overrides for Google Sans yet.
+  adjustFontFallback: false,
+  fallback: ["Segoe UI", "system-ui", "sans-serif"],
 });
 
-const jetbrains = JetBrains_Mono({
+const googleSansCode = Google_Sans_Code({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-google-sans-code",
+  adjustFontFallback: false,
+  fallback: ["Consolas", "monospace"],
 });
 
 export const metadata: Metadata = {
@@ -33,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plex.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${googleSans.variable} ${googleSansCode.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

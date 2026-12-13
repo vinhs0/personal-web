@@ -133,7 +133,7 @@ export function SkillGlobe({ items }: { items: string[] }) {
       aria-hidden="true"
       className="relative mx-auto aspect-square w-full max-w-md cursor-grab touch-pan-y select-none active:cursor-grabbing"
     >
-      <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.18),transparent_70%)] blur-2xl" />
+      <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,var(--glow-2),transparent_70%)] blur-2xl" />
       <div className="absolute inset-[10%] rounded-full border border-line" />
       <div className="absolute inset-[10%] rounded-full border border-brand/20 [transform:rotateX(72deg)]" />
       {items.map((item, i) => (

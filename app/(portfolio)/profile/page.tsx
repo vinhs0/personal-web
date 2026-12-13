@@ -30,7 +30,7 @@ function Timeline({ items }: { items: TimelineItem[] }) {
         <li key={`${item.period}-${item.title}`} className="relative">
           <span
             aria-hidden="true"
-            className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-brand bg-background shadow-[0_0_12px_rgba(34,197,94,0.6)]"
+            className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-brand bg-background shadow-[0_0_12px_color-mix(in_srgb,var(--gem-2)_70%,transparent)]"
           />
           <p className="font-mono text-xs text-accent">{item.period}</p>
           <h3 className="mt-2 text-lg font-semibold text-foreground">{item.title}</h3>

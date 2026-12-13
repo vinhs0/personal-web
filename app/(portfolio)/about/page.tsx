@@ -80,7 +80,7 @@ export default function AboutPage() {
           {team.map((member) => (
             <li key={member.name}>
               <TiltCard className={`${cardSurface} flex items-center gap-5 p-6`}>
-                <span className="lift flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-brand/40 bg-brand/10 font-mono text-lg font-semibold text-brand-strong shadow-[0_12px_30px_rgba(34,197,94,0.2)]">
+                <span className="lift flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-brand/40 bg-brand/10 font-mono text-lg font-semibold text-brand-strong shadow-[0_12px_30px_color-mix(in_srgb,var(--gem-2)_25%,transparent)]">
                   {member.initials}
                 </span>
                 <div>

@@ -20,7 +20,7 @@ export default function ContactPage() {
       <section className={`${sectionClass} grid gap-6 lg:grid-cols-[1.25fr_0.75fr]`}>
         <TiltCard
           max={5}
-          className="rounded-[2rem] border border-brand/30 bg-[linear-gradient(135deg,rgba(34,197,94,0.16),var(--panel)_50%,rgba(56,189,248,0.12))] p-8 sm:p-10"
+          className="rounded-[2rem] border border-brand/30 bg-[linear-gradient(135deg,var(--glow-1),var(--panel)_50%,var(--glow-3))] p-8 sm:p-10"
         >
           <div className="lift">
             <p className="font-mono text-xs text-muted">

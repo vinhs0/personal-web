@@ -48,6 +48,8 @@ export type Project = {
   stack: string[];
   featured?: boolean;
   accent: string;
+  /** Showcase artwork (4:5). Swap in a real screenshot at the same path. */
+  image: string;
   link?: string;
 };
 
@@ -61,7 +63,8 @@ export const projects: Project[] = [
       "A course marketplace with live cohorts, learner dashboards, and mentor review flows. Built for speed and accessibility from day one.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Docker"],
     featured: true,
-    accent: "#22c55e",
+    accent: "#4285f4",
+    image: "/showcase/learning-platform.svg",
   },
   {
     slug: "inventory-dashboard",
@@ -72,7 +75,8 @@ export const projects: Project[] = [
       "Real-time stock tracking across four warehouses, replacing a tangle of spreadsheets with one reliable view.",
     stack: ["React", "Node.js", "Redis", "Chart.js"],
     featured: true,
-    accent: "#38bdf8",
+    accent: "#2fb3a8",
+    image: "/showcase/inventory-dashboard.svg",
   },
   {
     slug: "booking-app",
@@ -83,7 +87,8 @@ export const projects: Project[] = [
       "A mobile-first booking flow for a chain of creative studios, cutting no-shows with reminders and simple rescheduling.",
     stack: ["Next.js", "Tailwind CSS", "Stripe"],
     featured: true,
-    accent: "#a78bfa",
+    accent: "#9b72cb",
+    image: "/showcase/booking-app.svg",
   },
   {
     slug: "api-gateway",
@@ -93,7 +98,8 @@ export const projects: Project[] = [
     summary:
       "A typed REST gateway that unified three payment providers behind one interface with full audit logging.",
     stack: ["Go", "PostgreSQL", "OpenAPI"],
-    accent: "#f59e0b",
+    accent: "#f2a93b",
+    image: "/showcase/api-gateway.svg",
   },
   {
     slug: "brand-site",
@@ -103,7 +109,8 @@ export const projects: Project[] = [
     summary:
       "An editorial storefront with a headless CMS so the team can publish new origins without touching code.",
     stack: ["Next.js", "Headless CMS", "Vercel"],
-    accent: "#f472b6",
+    accent: "#d96570",
+    image: "/showcase/brand-site.svg",
   },
   {
     slug: "design-system",
@@ -113,7 +120,8 @@ export const projects: Project[] = [
     summary:
       "A themeable React component library with tokens, docs, and visual regression tests used across five products.",
     stack: ["React", "Storybook", "CSS variables"],
-    accent: "#2dd4bf",
+    accent: "#5fa8ff",
+    image: "/showcase/design-system.svg",
   },
 ];
 

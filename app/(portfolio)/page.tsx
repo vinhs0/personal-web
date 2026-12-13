@@ -1,10 +1,10 @@
-import { HeroScene } from "@/app/_components/hero-scene";
 import {
   ButtonLink,
   ProjectCard,
   SectionTitle,
   sectionClass,
 } from "@/app/_components/portfolio-ui";
+import { ShowcaseCarousel } from "@/app/_components/showcase-carousel";
 import { TiltCard } from "@/app/_components/tilt-card";
 import { homeStats, owner, projects } from "@/app/_lib/portfolio-content";
 
@@ -13,26 +13,31 @@ export default function HomePage() {
 
   return (
     <>
+      <div className="rise pt-4 lg:pt-6">
+        <ShowcaseCarousel slides={projects} />
+      </div>
+
       <section
         aria-labelledby="hero-heading"
-        className={`${sectionClass} grid items-center gap-6 pb-12 pt-10 lg:min-h-[min(calc(100vh-5rem),760px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-16`}
+        className={`${sectionClass} grid gap-10 pb-16 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:pb-20 lg:pt-16`}
       >
         <div>
-          <p className="rise inline-flex items-center gap-2.5 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1.5 font-mono text-xs text-brand-strong">
-            <span className="pulse-dot h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-foreground">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-[#4285f4]" aria-hidden="true" />
             {owner.availability}
           </p>
           <h1
             id="hero-heading"
-            className="rise rise-1 mt-7 text-balance text-5xl font-semibold leading-[1.04] tracking-tight text-foreground sm:text-6xl xl:text-7xl"
+            className="mt-7 text-balance text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl xl:text-7xl"
           >
             Hi, I&apos;m {owner.name.split(" ")[0]}.
-            <span className="text-gradient block pb-1">I build for the web.</span>
+            <span className="text-gradient block pb-2">I build for the web.</span>
           </h1>
-          <p className="rise rise-2 mt-6 max-w-xl text-base leading-8 text-muted md:text-lg">
-            {owner.tagline}
-          </p>
-          <div className="rise rise-3 mt-9 flex flex-col gap-3 sm:flex-row">
+        </div>
+
+        <div className="lg:pb-3">
+          <p className="max-w-xl text-base leading-8 text-muted md:text-lg">{owner.tagline}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/projects">
               See my work <span aria-hidden="true">→</span>
             </ButtonLink>
@@ -40,22 +45,18 @@ export default function HomePage() {
               View profile
             </ButtonLink>
           </div>
-          <p className="mt-10 font-mono text-xs text-muted">
-            <span className="text-brand-strong">$</span> location --current{" "}
-            <span className="text-foreground">&quot;{owner.location}&quot;</span>
-          </p>
-        </div>
-
-        <div className="rise rise-2 relative mx-auto w-full max-w-[560px]">
-          <HeroScene />
-          <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] text-muted">
-            drag to spin ↻
+          <p className="mt-8 inline-flex items-center gap-2 text-sm text-muted">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            {owner.location}
           </p>
         </div>
       </section>
 
       <section aria-label="Highlights" className={sectionClass}>
-        <ul className="glass grid divide-y divide-line rounded-3xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <ul className="glass grid divide-y divide-line rounded-[28px] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {homeStats.map((stat) => (
             <li key={stat.label} className="px-6 py-7 sm:px-8">
               <p className="text-gradient text-4xl font-semibold tracking-tight">
@@ -88,11 +89,11 @@ export default function HomePage() {
       </section>
 
       <section className={sectionClass}>
-        <TiltCard max={4} className="rounded-[2rem] border border-brand/30">
-          <div className="preserve-3d relative rounded-[2rem] bg-[linear-gradient(135deg,rgba(34,197,94,0.18),var(--panel)_45%,rgba(56,189,248,0.16))] px-6 py-16 text-center sm:px-12 lg:py-20">
-            <div
+        <TiltCard max={4} className="gem-ring rounded-[2rem]">
+          <div className="preserve-3d relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,var(--glow-1),var(--panel)_45%,var(--glow-3))] px-6 py-16 text-center sm:px-12 lg:py-20">
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]"
+              className="sparkle twinkle pointer-events-none absolute -right-6 -top-6 text-[9rem] opacity-30"
             />
             <div className="lift relative mx-auto max-w-2xl">
               <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl">

@@ -38,17 +38,15 @@ export function SiteNav() {
           onClick={() => setOpen(false)}
         >
           <span className="perspective">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/40 bg-brand/10 font-mono text-xs font-semibold text-brand-strong transition-transform duration-500 group-hover:[transform:rotateY(360deg)]">
-              {owner.initials}
+            <span className="gem-ring flex h-10 w-10 items-center justify-center rounded-full bg-surface text-sm font-semibold transition-transform duration-500 group-hover:[transform:rotateY(360deg)]">
+              <span className="text-gradient">{owner.initials}</span>
             </span>
           </span>
           <span className="flex flex-col">
             <span className="text-base font-semibold leading-none text-foreground">
               {owner.name}
             </span>
-            <span className="mt-1 font-mono text-[11px] text-muted">
-              {owner.role.toLowerCase()}
-            </span>
+            <span className="mt-1 text-xs text-muted">{owner.role}</span>
           </span>
         </Link>
 
@@ -63,7 +61,7 @@ export function SiteNav() {
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-full px-4 py-2 text-sm transition duration-200 ${
                       active
-                        ? "bg-brand font-semibold text-on-brand shadow-[0_0_20px_rgba(34,197,94,0.35)]"
+                        ? "gem-fill font-semibold shadow-[0_6px_20px_-6px_color-mix(in_srgb,var(--gem-2)_70%,transparent)]"
                         : "font-medium text-muted hover:bg-hover hover:text-foreground"
                     }`}
                   >
@@ -80,8 +78,9 @@ export function SiteNav() {
 
           <Link
             href="/contact"
-            className="hidden min-h-11 items-center rounded-full border border-brand/50 px-5 text-sm font-semibold text-brand-strong transition hover:bg-brand hover:text-on-brand lg:inline-flex"
+            className="gem-ring hidden min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-foreground transition hover:bg-hover lg:inline-flex"
           >
+            <span aria-hidden="true" className="sparkle" />
             Hire me
           </Link>
 
@@ -117,7 +116,7 @@ export function SiteNav() {
                     onClick={() => setOpen(false)}
                     className={`block rounded-xl px-4 py-3 text-sm ${
                       active
-                        ? "bg-brand font-semibold text-on-brand"
+                        ? "gem-fill font-semibold"
                         : "font-medium text-muted hover:bg-hover hover:text-foreground"
                     }`}
                   >

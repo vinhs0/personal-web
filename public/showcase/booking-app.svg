@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b1c1f"/><stop offset="1" stop-color="#0e0f11"/>
+  </linearGradient>
+  <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#4285f4"/><stop offset="0.5" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/>
+  </linearGradient>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#9b72cb"/><stop offset="1" stop-color="#9b72cb" stop-opacity="0.35"/>
+  </linearGradient>
+  <radialGradient id="orbA" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#9b72cb" stop-opacity="0.55"/><stop offset="1" stop-color="#9b72cb" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orbB" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#9b72cb" stop-opacity="0.45"/><stop offset="1" stop-color="#9b72cb" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity="0.5"/>
+  </filter>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="640" cy="150" r="360" fill="url(#orbA)"/>
+<circle cx="120" cy="880" r="380" fill="url(#orbB)"/>
+<path transform="translate(110 120) scale(0.7)" opacity="0.9" fill="url(#gem)" d="M0-50C3-22 22-3 50 0 22 3 3 22 0 50-3 22-22 3-50 0-22-3-3-22 0-50Z"/>
+<path transform="translate(700 880) scale(0.45)" opacity="0.5" fill="#ffffff" d="M0-50C3-22 22-3 50 0 22 3 3 22 0 50-3 22-22 3-50 0-22-3-3-22 0-50Z"/>
+<path transform="translate(680 110) scale(0.22)" opacity="0.6" fill="#ffffff" d="M0-50C3-22 22-3 50 0 22 3 3 22 0 50-3 22-22 3-50 0-22-3-3-22 0-50Z"/>
+<g filter="url(#shadow)">
+
+<rect x="230" y="150" width="340" height="700" rx="54" fill="#202124" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+<rect x="350" y="172" width="100" height="24" rx="12" fill="#000" opacity="0.6"/>
+<rect x="266" y="226" width="150" height="18" rx="9" fill="#ffffff" opacity="0.7"/><rect x="266" y="256" width="100" height="12" rx="6" fill="#ffffff" opacity="0.16"/>
+<circle cx="280" cy="320" r="4" fill="#ffffff" opacity="0.22"/><circle cx="320" cy="320" r="4" fill="#ffffff" opacity="0.22"/><circle cx="360" cy="320" r="6" fill="#ffffff" opacity="0.55"/><circle cx="400" cy="320" r="4" fill="#ffffff" opacity="0.22"/><circle cx="440" cy="320" r="4" fill="#ffffff" opacity="0.22"/><circle cx="480" cy="320" r="4" fill="#ffffff" opacity="0.22"/><circle cx="520" cy="320" r="4" fill="#ffffff" opacity="0.22"/><circle cx="280" cy="366" r="6" fill="#ffffff" opacity="0.55"/><circle cx="320" cy="366" r="4" fill="#ffffff" opacity="0.22"/><circle cx="360" cy="366" r="4" fill="#ffffff" opacity="0.22"/><circle cx="400" cy="366" r="4" fill="#ffffff" opacity="0.22"/><circle cx="440" cy="366" r="4" fill="#ffffff" opacity="0.22"/><circle cx="480" cy="366" r="6" fill="#ffffff" opacity="0.55"/><circle cx="520" cy="366" r="4" fill="#ffffff" opacity="0.22"/><circle cx="280" cy="412" r="4" fill="#ffffff" opacity="0.22"/><circle cx="320" cy="412" r="4" fill="#ffffff" opacity="0.22"/><circle cx="360" cy="412" r="19" fill="url(#gem)"/><circle cx="400" cy="412" r="6" fill="#ffffff" opacity="0.55"/><circle cx="440" cy="412" r="4" fill="#ffffff" opacity="0.22"/><circle cx="480" cy="412" r="4" fill="#ffffff" opacity="0.22"/><circle cx="520" cy="412" r="4" fill="#ffffff" opacity="0.22"/><circle cx="280" cy="458" r="4" fill="#ffffff" opacity="0.22"/><circle cx="320" cy="458" r="6" fill="#ffffff" opacity="0.55"/><circle cx="360" cy="458" r="4" fill="#ffffff" opacity="0.22"/><circle cx="400" cy="458" r="4" fill="#ffffff" opacity="0.22"/><circle cx="440" cy="458" r="4" fill="#ffffff" opacity="0.22"/><circle cx="480" cy="458" r="4" fill="#ffffff" opacity="0.22"/><circle cx="520" cy="458" r="6" fill="#ffffff" opacity="0.55"/>
+
+<rect x="262" y="520" width="134" height="50" rx="25" fill="#ffffff" opacity="0.08"/>
+<rect x="298" y="539" width="62" height="12" rx="6" fill="#ffffff" opacity="0.4"/>
+<rect x="404" y="520" width="134" height="50" rx="25" fill="#9b72cb" opacity="0.9"/>
+<rect x="440" y="539" width="62" height="12" rx="6" fill="#ffffff" opacity="0.95"/>
+<rect x="262" y="584" width="134" height="50" rx="25" fill="#ffffff" opacity="0.08"/>
+<rect x="298" y="603" width="62" height="12" rx="6" fill="#ffffff" opacity="0.4"/>
+<rect x="404" y="584" width="134" height="50" rx="25" fill="#ffffff" opacity="0.08"/>
+<rect x="440" y="603" width="62" height="12" rx="6" fill="#ffffff" opacity="0.4"/>
+<rect x="262" y="700" width="276" height="62" rx="31" fill="url(#gem)"/>
+<rect x="350" y="724" width="100" height="14" rx="7" fill="#ffffff" opacity="0.95"/>
+<rect x="350" y="818" width="100" height="6" rx="3" fill="#ffffff" opacity="0.4"/>
+</g>
+</svg>
